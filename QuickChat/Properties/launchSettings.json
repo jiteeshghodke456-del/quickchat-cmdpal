@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "QuickChat (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "QuickChat (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

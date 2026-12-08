@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        platform: [x64, ARM64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test contact import and search
+        if: matrix.platform == 'x64'
+        run: dotnet test tests/QuickChat.Tests/QuickChat.Tests.csproj
+
+      - name: Build extension
+        run: dotnet build QuickChat/QuickChat.csproj -c Release -p:Platform=${{ matrix.platform }}
+
+      - name: Check call helper script syntax
+        if: matrix.platform == 'x64'
+        shell: powershell
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\QuickChat\Scripts\Press-WhatsAppCallButton.ps1", [ref]$null, [ref]$errors) | Out-Null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\install.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors | ForEach-Object { Write-Error $_.ToString() }; exit 1 }

@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+AppPackages/
+BundleArtifacts/
+*.msix
+*.msixbundle
+TestResults/
+# Never commit your own contacts
+*.vcf
+*.vcard
+contacts*.csv
+!samples/*.csv
+.mono/
